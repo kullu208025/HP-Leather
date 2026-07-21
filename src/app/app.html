@@ -1,0 +1,358 @@
+<!-- HEADER BAR -->
+<header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-gold/15 px-4 md:px-8 py-4 text-brand-cream shadow-md">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    
+    <!-- Logo / Brand -->
+    <a routerLink="/home" class="flex items-center space-x-3 group" id="brand-logo-header">
+      <!-- Luxury HB Intertwined Monogram Logo with central flower -->
+      <svg class="w-10 h-10 transition-all duration-300 group-hover:scale-110 drop-shadow-[0_2px_4px_rgba(218,165,32,0.2)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gold-grad-header" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F59E0B" />
+            <stop offset="30%" stop-color="#FBBF24" />
+            <stop offset="70%" stop-color="#D97706" />
+            <stop offset="100%" stop-color="#FBBF24" />
+          </linearGradient>
+          <linearGradient id="gold-grad-light-header" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FDE68A" />
+            <stop offset="50%" stop-color="#FBBF24" />
+            <stop offset="100%" stop-color="#F59E0B" />
+          </linearGradient>
+        </defs>
+        <!-- Background Circle with premium gold border -->
+        <circle cx="50" cy="50" r="46" fill="#131315" stroke="url(#gold-grad-header)" stroke-width="1.5" />
+        <circle cx="50" cy="50" r="42" fill="none" stroke="url(#gold-grad-header)" stroke-width="0.5" stroke-dasharray="2, 2" />
+        
+        <!-- Intertwined HB letters -->
+        <!-- 'H' structure -->
+        <path d="M 33,28 L 33,72 M 47,28 L 47,72 M 33,50 L 47,50" stroke="url(#gold-grad-light-header)" stroke-width="3.5" stroke-linecap="round" />
+        <!-- 'H' Serifs -->
+        <path d="M 30,28 L 36,28 M 30,72 L 36,72 M 44,28 L 50,28 M 44,72 L 50,72" stroke="url(#gold-grad-light-header)" stroke-width="2" stroke-linecap="round" />
+
+        <!-- 'B' structure intertwined with H's right stem (x=47) -->
+        <path d="M 47,28 Q 67,28 67,48 Q 47,48 47,48 Q 70,48 70,72 Q 47,72 47,72" stroke="url(#gold-grad-light-header)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- 'B' Serifs -->
+        <path d="M 44,28 L 50,28 M 44,72 L 50,72" stroke="url(#gold-grad-light-header)" stroke-width="2" stroke-linecap="round" />
+
+        <!-- Central Flower motif at intersection (approx cx=47, cy=50) -->
+        <g transform="translate(47, 50)">
+          <!-- Small backing circle -->
+          <circle cx="0" cy="0" r="4.5" fill="#131315" />
+          <!-- 4 Petals -->
+          <path d="M 0,-7 L 3.5,0 L 0,7 L -3.5,0 Z" fill="url(#gold-grad-header)" />
+          <path d="M -7,0 L 0,3.5 L 7,0 L 0,-3.5 Z" fill="url(#gold-grad-header)" />
+          <!-- Inner central dot -->
+          <circle cx="0" cy="0" r="1.5" fill="#FFFFFF" />
+        </g>
+      </svg>
+      <div>
+        <span class="font-serif text-lg md:text-xl font-bold tracking-[0.25em] text-brand-gold-light group-hover:text-brand-gold transition-colors">
+          HB LEATHERS
+        </span>
+        <span class="block text-[8px] tracking-[0.3em] text-gray-400 uppercase">Premium Goods</span>
+      </div>
+    </a>
+
+    <!-- Nav Links -->
+    <nav class="hidden md:flex items-center space-x-8 font-serif text-xs uppercase tracking-widest">
+      <a routerLink="/home" 
+         routerLinkActive="text-brand-gold font-semibold border-b border-brand-gold" 
+         [routerLinkActiveOptions]="{exact: true}"
+         class="text-gray-300 hover:text-brand-gold transition-all pb-1">
+        Home
+      </a>
+      <a routerLink="/catalog" 
+         routerLinkActive="text-brand-gold font-semibold border-b border-brand-gold"
+         class="text-gray-300 hover:text-brand-gold transition-all pb-1">
+        Catalogue Page
+      </a>
+      <a href="#contact-footer" 
+         class="text-gray-300 hover:text-brand-gold transition-all pb-1">
+        Contact Us
+      </a>
+    </nav>
+
+    <!-- Header Actions (Cart & Quick Call) -->
+    <div class="flex items-center space-x-4">
+      <a href="tel:+919580303373" class="hidden sm:inline-flex items-center space-x-1 text-xs text-gray-400 hover:text-brand-gold transition-colors font-mono">
+        <span class="material-icons text-xs text-brand-gold">phone</span>
+        <span>+91 95803 03373</span>
+      </a>
+
+      <!-- Shopping Cart Button with counter -->
+      <button (click)="openCart()" 
+              id="cart-btn"
+              class="relative p-2 rounded bg-brand-gold/10 hover:bg-brand-gold text-brand-gold-light hover:text-brand-dark border border-brand-gold/20 transition-all cursor-pointer flex items-center space-x-2">
+        <span class="material-icons text-base">shopping_cart</span>
+        <span class="hidden sm:inline font-serif text-[10px] tracking-widest uppercase">Cart</span>
+        
+        <!-- Cart counter badge -->
+        @if (cartService.totalItems() > 0) {
+          <span class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-brand-gold text-brand-dark text-[10px] font-bold rounded-full flex items-center justify-center shadow animate-bounce">
+            {{ cartService.totalItems() }}
+          </span>
+        }
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- MAIN VIEW ROUTER OUTLET -->
+<main class="min-h-[80vh]">
+  <router-outlet />
+</main>
+
+<!-- SHOPPING CART SLIDE-OVER DRAWER -->
+@if (isCartOpen()) {
+  <div class="fixed inset-0 z-50 overflow-hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+    <!-- Backdrop overlay with transition -->
+    <button class="absolute inset-0 bg-brand-dark/75 backdrop-blur-sm transition-opacity w-full h-full border-none cursor-pointer" (click)="closeCart()" aria-label="Close cart"></button>
+
+    <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+      <!-- Slide-over panel container -->
+      <div class="w-screen max-w-md bg-brand-cream border-l border-brand-gold/20 shadow-2xl flex flex-col justify-between h-full relative animate-in slide-in-from-right duration-300">
+        
+        <!-- Corner Accents inside Drawer -->
+        <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-brand-gold/20 pointer-events-none"></div>
+        <div class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-brand-gold/20 pointer-events-none"></div>
+        <div class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-brand-gold/20 pointer-events-none"></div>
+        <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-brand-gold/20 pointer-events-none"></div>
+
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-brand-gold/15 bg-brand-dark text-brand-cream flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="material-icons text-brand-gold">shopping_bag</span>
+            <h2 class="font-serif text-md font-bold tracking-widest uppercase text-brand-gold-light">Your Cart Inquiry</h2>
+          </div>
+          <button (click)="closeCart()" class="text-gray-400 hover:text-brand-gold flex items-center justify-center p-1 cursor-pointer">
+            <span class="material-icons">close</span>
+          </button>
+        </div>
+
+        <!-- Drawer Content Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+          @if (cartService.items().length === 0) {
+            <!-- Empty State in Cart -->
+            <div class="text-center py-20 text-gray-500">
+              <span class="material-icons text-5xl text-brand-gold/40 mb-4">shopping_cart_checkout</span>
+              <h3 class="font-serif text-sm font-bold tracking-wider text-brand-dark uppercase mb-2">Cart is empty</h3>
+              <p class="text-xs text-gray-400 max-w-[200px] mx-auto leading-relaxed">
+                Add premium leather products from our catalogue to configure an export/bulk inquiry.
+              </p>
+              <button (click)="closeCart()" routerLink="/catalog" 
+                      class="mt-6 px-4 py-2 bg-brand-gold text-brand-dark text-xs uppercase tracking-widest font-bold font-serif hover:bg-brand-gold-dark hover:text-brand-cream rounded transition-colors">
+                Browse Catalogue
+              </button>
+            </div>
+          } @else {
+            <div class="flex justify-between items-center text-xs border-b border-brand-gold/10 pb-3">
+              <span class="font-mono text-gray-500 uppercase">Configured Items ({{ cartService.totalItems() }} units)</span>
+              <button (click)="clearAll()" class="text-xs text-red-500 hover:text-red-700 font-mono flex items-center space-x-1 cursor-pointer">
+                <span class="material-icons text-xs">delete_sweep</span>
+                <span>Clear All</span>
+              </button>
+            </div>
+
+            <div class="space-y-4 divide-y divide-brand-gold/10">
+              @for (item of cartService.items(); track item.product.id + item.color) {
+                <div class="pt-4 first:pt-0 flex space-x-4 items-start">
+                  <!-- Product thumbnail -->
+                  <img [src]="item.product.image" [alt]="item.product.name" class="w-16 h-16 object-cover rounded border border-brand-gold/10" />
+                  
+                  <div class="flex-1 min-w-0">
+                    <span class="block font-mono text-[9px] text-brand-gold-dark uppercase tracking-widest font-semibold">Ref: {{ item.product.reference }}</span>
+                    <h4 class="font-serif text-xs font-bold uppercase text-brand-dark truncate leading-tight mt-0.5">{{ item.product.name }}</h4>
+                    
+                    @if (item.color) {
+                      <span class="inline-flex items-center space-x-1 text-[10px] text-gray-500 font-sans uppercase mt-1">
+                        <span class="w-2 h-2 rounded-full border border-black/15 inline-block" [ngStyle]="{'background-color': item.product.id ? 'var(--color-brand-gold-dark)' : '#ccc'}"></span>
+                        <span>Color: {{ item.color }}</span>
+                      </span>
+                    }
+
+                    <!-- MOQ indicators -->
+                    <div class="mt-2 flex items-center justify-between">
+                      <!-- Quantity controls -->
+                      <div class="flex items-center border border-brand-gold/20 rounded bg-brand-cream scale-90 -ml-2">
+                        <button (click)="decrementItem(item)" class="w-7 h-7 flex items-center justify-center text-gray-400 hover:text-brand-dark transition-colors">
+                          <span class="material-icons text-xs">remove</span>
+                        </button>
+                        <span class="w-8 text-center font-mono text-xs font-bold text-brand-dark">{{ item.quantity }}</span>
+                        <button (click)="incrementItem(item)" class="w-7 h-7 flex items-center justify-center text-gray-400 hover:text-brand-dark transition-colors">
+                          <span class="material-icons text-xs">add</span>
+                        </button>
+                      </div>
+
+                      <!-- Actions -->
+                      <button (click)="removeItem(item)" class="text-gray-400 hover:text-red-500 flex items-center justify-center p-1 cursor-pointer">
+                        <span class="material-icons text-sm">delete</span>
+                      </button>
+                    </div>
+
+                    <!-- Individual MOQ status warning -->
+                    @if (item.quantity < item.product.moq) {
+                      <div class="mt-2 text-[10px] text-amber-600 bg-amber-50 px-2 py-1 rounded border border-amber-200/50 flex items-center space-x-1">
+                        <span class="material-icons text-xs">warning</span>
+                        <span>Below MOQ (Recommended: {{ item.product.moq }} pcs)</span>
+                      </div>
+                    } @else {
+                      <div class="mt-2 text-[10px] text-green-600 bg-green-50 px-2 py-1 rounded border border-green-200/50 flex items-center space-x-1">
+                        <span class="material-icons text-xs">check_circle</span>
+                        <span>MOQ Met (Recommended met!)</span>
+                      </div>
+                    }
+
+                  </div>
+                </div>
+              }
+            </div>
+
+            <!-- MOQ WARNING OVERVIEW PANEL -->
+            @if (hasMoqIssues()) {
+              <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl space-y-2 text-amber-800 text-xs leading-relaxed">
+                <div class="flex items-center space-x-1.5 font-bold">
+                  <span class="material-icons text-sm">warning</span>
+                  <span class="uppercase tracking-wider">Suggested Export MOQ Alert</span>
+                </div>
+                <p class="font-light">
+                  Some items in your inquiry config are below standard wholesale MOQ. You may still proceed with inquiry, but custom brand embossing or premium discount prices may vary.
+                </p>
+              </div>
+            }
+          }
+        </div>
+
+        <!-- Drawer Footer Summary & Actions -->
+        @if (cartService.items().length > 0) {
+          <div class="p-6 border-t border-brand-gold/15 bg-brand-beige space-y-4">
+            
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs text-gray-500 font-mono uppercase">
+                <span>Total Quantity</span>
+                <span class="font-bold text-brand-dark">{{ cartService.totalItems() }} units</span>
+              </div>
+              <div class="flex justify-between items-baseline border-t border-brand-gold/10 pt-2">
+                <span class="text-xs text-gray-500 font-mono uppercase">Est. Domestic value</span>
+                <span class="font-serif text-sm font-bold text-brand-dark">
+                  ₹{{ cartService.totalINRMin().toLocaleString('en-IN') }}@if (cartService.totalINRMax() > cartService.totalINRMin()) { - ₹{{ cartService.totalINRMax().toLocaleString('en-IN') }} }
+                </span>
+              </div>
+              <div class="flex justify-between items-baseline">
+                <span class="text-xs text-gray-500 font-mono uppercase">Est. Export value (USD)</span>
+                <span class="font-serif text-base font-extrabold text-brand-gold-dark">
+                  ${{ cartService.totalUSDMin().toLocaleString('en-US') }}@if (cartService.totalUSDMax() > cartService.totalUSDMin()) { - ${{ cartService.totalUSDMax().toLocaleString('en-US') }} }
+                </span>
+              </div>
+            </div>
+
+            <!-- Actions buttons -->
+            <div class="pt-2 space-y-3">
+              <!-- WHATSAPP CTA -->
+              <a [href]="cartService.generateWhatsAppLink()" 
+                 target="_blank"
+                 class="w-full py-3.5 bg-[#25D366] hover:bg-[#1ebd59] text-white font-serif text-xs uppercase tracking-widest font-bold rounded shadow-lg flex items-center justify-center space-x-2 transition-all cursor-pointer">
+                <span class="material-icons text-sm">chat</span>
+                <span>Send Order via WhatsApp</span>
+              </a>
+
+              <p class="text-[10px] text-center text-gray-400 font-light leading-relaxed">
+                Clicking the button will open a beautifully formatted order list in WhatsApp to discuss terms directly with HB Leathers.
+              </p>
+            </div>
+
+          </div>
+        }
+
+      </div>
+    </div>
+  </div>
+}
+
+<!-- SOFISTICATED FOOTER (Page 1 Export Quotation Reference) -->
+<footer id="contact-footer" class="bg-brand-dark text-brand-cream border-t border-brand-gold/20 pt-16 pb-12 px-4 md:px-8 relative overflow-hidden">
+  
+  <!-- Ambient Gold Light -->
+  <div class="absolute w-[300px] h-[300px] rounded-full bg-brand-gold/5 blur-[80px] top-10 right-10 pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pb-12 border-b border-white/5">
+      
+      <!-- Column 1: Brand Info -->
+      <div class="md:col-span-5 space-y-6">
+        <a routerLink="/home" class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold font-bold">
+            <span class="material-icons">crown</span>
+          </div>
+          <div>
+            <span class="font-serif text-xl font-bold tracking-[0.25em] text-brand-gold-light">HB LEATHERS</span>
+            <span class="block text-[9px] tracking-[0.3em] text-gray-400 uppercase">Premium Leather Goods</span>
+          </div>
+        </a>
+        <p class="text-xs text-gray-400 leading-relaxed font-light max-w-sm">
+          A premium manufacturer and global exporter of handcraft masterworks. We source from the finest full-grain cow leather, offering world-class custom logo embossing, OEM customization, and dependable shipping.
+        </p>
+        <div class="flex items-center space-x-3">
+          <img src="https://picsum.photos/seed/madeinindia/100/40" alt="Made in India Logo" class="h-10 rounded border border-white/10 opacity-65 mix-blend-screen" referrerpolicy="no-referrer" />
+          <span class="text-[10px] font-mono text-gray-400 tracking-wider uppercase">Proudly Made in India • Crafted to Last</span>
+        </div>
+      </div>
+
+      <!-- Column 2: Navigation -->
+      <div class="md:col-span-3 space-y-4">
+        <h3 class="font-serif text-xs uppercase tracking-widest text-brand-gold font-bold">Quick Links</h3>
+        <div class="w-8 h-[1px] bg-brand-gold"></div>
+        <ul class="space-y-2.5 text-xs font-light text-gray-400">
+          <li>
+            <a routerLink="/home" class="hover:text-brand-gold transition-colors">Home Page</a>
+          </li>
+          <li>
+            <a routerLink="/catalog" class="hover:text-brand-gold transition-colors">Interactive Catalogue</a>
+          </li>
+          <li>
+            <a href="https://wa.me/919580303373" target="_blank" class="hover:text-brand-gold transition-colors">Direct WhatsApp Helpline</a>
+          </li>
+          <li>
+            <span class="text-gray-500">Commercial terms / Export conditions</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Contact details (Page 1 footer matching) -->
+      <div class="md:col-span-4 space-y-4">
+        <h3 class="font-serif text-xs uppercase tracking-widest text-brand-gold font-bold">Official Headquarters</h3>
+        <div class="w-8 h-[1px] bg-brand-gold"></div>
+        <ul class="space-y-3 text-xs font-light text-gray-400">
+          <li class="flex items-start space-x-3">
+            <span class="material-icons text-brand-gold text-sm mt-0.5">location_on</span>
+            <span>Kanpur, Uttar Pradesh, India</span>
+          </li>
+          <li class="flex items-center space-x-3">
+            <span class="material-icons text-brand-gold text-sm">phone</span>
+            <a href="tel:+919580303373" class="hover:text-brand-gold transition-colors font-mono">+91 95803 03373</a>
+          </li>
+          <li class="flex items-center space-x-3">
+            <span class="material-icons text-brand-gold text-sm">email</span>
+            <a href="mailto:hbleathersofficial&#64;gmail.com" class="hover:text-brand-gold transition-colors font-mono">hbleathersofficial&#64;gmail.com</a>
+          </li>
+          <li class="flex items-center space-x-3">
+            <span class="material-icons text-brand-gold text-sm">photo_camera</span>
+            <a href="https://instagram.com/hb.leathers" target="_blank" class="hover:text-brand-gold transition-colors font-mono">&#64;hb.leathers</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Copyright and Disclaimer -->
+    <div class="mt-12 flex flex-col sm:flex-row justify-between items-center text-[10px] text-gray-500 font-mono tracking-wider space-y-4 sm:space-y-0 uppercase">
+      <div>
+        © 2026 HB Leathers. All Rights Reserved. Crafted with Passion.
+      </div>
+      <div>
+        Quotation Ref No: HB/EXP/2026/001 • Validity: 30 Days
+      </div>
+    </div>
+
+  </div>
+</footer>

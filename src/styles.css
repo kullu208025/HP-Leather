@@ -1,0 +1,62 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-gold: #c5a880; /* Elegant gold/bronze */
+  --color-brand-gold-light: #dfcbb0;
+  --color-brand-gold-dark: #a28358;
+  --color-brand-cream: #fbfbf9;
+  --color-brand-beige: #f5efe6;
+  --color-brand-dark: #0f0f0e;
+  --color-brand-charcoal: #1c1c1a;
+  --color-brand-grey: #2e2e2c;
+}
+
+/* Custom scrollbars and generic styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-gold-dark);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-gold);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-cream);
+  color: var(--color-brand-dark);
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(28, 28, 26, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gold-glow {
+  text-shadow: 0 0 10px rgba(197, 168, 128, 0.3);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #dfcbb0 0%, #c5a880 50%, #a28358 100%);
+}
+
+.gold-border-gradient {
+  border-image: linear-gradient(to right, #a28358, #dfcbb0, #a28358) 1;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "HB Leathers",
+  "description": "Professional luxury leather goods catalog and B2B export showcase with integrated shopping cart and automated WhatsApp ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
